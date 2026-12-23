@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<SyntaxDefinition name="Windows Batch" extensions=".bat;.cmd" xmlns="http://icsharpcode.net/sharpdevelop/syntaxdefinition/2008">
+  <Color name="Comment" foreground="Green" />
+  <Color name="Keyword" foreground="Blue" fontWeight="bold" />
+  <Color name="String" foreground="DarkGreen" />
+  <Color name="Preprocessor" foreground="Red" />
+  <Color name="Operator" foreground="Black" />
+
+  <RuleSet>
+    <Rule color="Comment">^\s*(?i:rem\b|::).*$</Rule>
+    <Rule color="Preprocessor">%[^%\r\n]+%|![^!\r\n]+!</Rule>
+    <Span color="String" begin="&quot;" end="&quot;" />
+    <Rule color="Keyword">(?i)\b(echo|setlocal|endlocal|set|if|else|exist|defined|errorlevel|goto|call|for|in|do|exit|pause|cd|chdir|dir|copy|xcopy|move|del|erase|md|mkdir|rd|rmdir|start|timeout|shift|pushd|popd|type|find|findstr|title|color|cls|attrib|ren|rename)\b</Rule>
+    <Rule color="Operator">[&amp;|&lt;&gt;^=]+</Rule>
+  </RuleSet>
+</SyntaxDefinition>

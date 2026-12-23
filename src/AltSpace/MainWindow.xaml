@@ -1,0 +1,204 @@
+<Window x:Class="AltSpace.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:models="clr-namespace:AltSpace.Models"
+        Title="AltSpace"
+        WindowStyle="None"
+        AllowsTransparency="True"
+        Background="#F21F1F1F"
+        Topmost="True"
+        ShowInTaskbar="False"
+        ShowActivated="True"
+        ResizeMode="NoResize"
+        AllowDrop="True"
+        DragEnter="Window_DragEnter"
+        DragOver="Window_DragOver"
+        Drop="Window_Drop"
+        PreviewKeyDown="Window_PreviewKeyDown"
+        Deactivated="Window_Deactivated"
+        IsVisibleChanged="Window_IsVisibleChanged"
+        SizeChanged="Window_SizeChanged">
+    <Window.Resources>
+        <DrawingImage x:Key="DefaultIcon">
+            <DrawingImage.Drawing>
+                <DrawingGroup>
+                    <GeometryDrawing Brush="#9AA7B4">
+                        <GeometryDrawing.Geometry>
+                            <GeometryGroup>
+                                <RectangleGeometry Rect="4,4,18,18" RadiusX="4" RadiusY="4"/>
+                                <RectangleGeometry Rect="26,4,18,18" RadiusX="4" RadiusY="4"/>
+                                <RectangleGeometry Rect="4,26,18,18" RadiusX="4" RadiusY="4"/>
+                                <RectangleGeometry Rect="26,26,18,18" RadiusX="4" RadiusY="4"/>
+                            </GeometryGroup>
+                        </GeometryDrawing.Geometry>
+                    </GeometryDrawing>
+                </DrawingGroup>
+            </DrawingImage.Drawing>
+        </DrawingImage>
+
+        <Style x:Key="HeaderButtonStyle" TargetType="Button">
+            <Setter Property="Foreground" Value="{DynamicResource TextPrimaryBrush}"/>
+            <Setter Property="Background" Value="{DynamicResource HeaderButtonBrush}"/>
+            <Setter Property="BorderBrush" Value="{DynamicResource HeaderButtonBorderBrush}"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="Padding" Value="12,6"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="FontSize" Value="12"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="Bd" Background="{TemplateBinding Background}"
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}"
+                                CornerRadius="2" Padding="{TemplateBinding Padding}">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="Bd" Property="Background" Value="{DynamicResource HeaderButtonHoverBrush}"/>
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter TargetName="Bd" Property="Background" Value="{DynamicResource HeaderButtonBorderBrush}"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="ThemeButtonStyle" TargetType="Button">
+            <Setter Property="Foreground" Value="{DynamicResource TextPrimaryBrush}"/>
+            <Setter Property="Background" Value="{DynamicResource HeaderButtonBrush}"/>
+            <Setter Property="BorderBrush" Value="{DynamicResource HeaderButtonBorderBrush}"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="Padding" Value="10,7"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="Bd" Background="{TemplateBinding Background}"
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}"
+                                CornerRadius="3" Padding="{TemplateBinding Padding}">
+                            <ContentPresenter HorizontalAlignment="Left" VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="Bd" Property="Background" Value="{DynamicResource HeaderButtonHoverBrush}"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <DataTemplate DataType="{x:Type models:TileItem}">
+            <Border Width="118" Height="118" Margin="8"
+                    HorizontalAlignment="Center" VerticalAlignment="Center"
+                    BorderThickness="2" CornerRadius="2" Cursor="Hand" ToolTip="{Binding Name}"
+                    MouseLeftButtonDown="Tile_MouseLeftButtonDown"
+                    MouseMove="Tile_MouseMove"
+                    MouseLeftButtonUp="Tile_MouseLeftButtonUp">
+                <Border.Style>
+                    <Style TargetType="Border">
+                        <Setter Property="Background" Value="{DynamicResource TileFillBrush}"/>
+                        <Setter Property="BorderBrush" Value="Transparent"/>
+                        <Style.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter Property="Background" Value="{DynamicResource TileHoverBrush}"/>
+                                <Setter Property="BorderBrush" Value="{DynamicResource AccentBrush}"/>
+                            </Trigger>
+                        </Style.Triggers>
+                    </Style>
+                </Border.Style>
+                <Border.ContextMenu>
+                    <ContextMenu>
+                        <MenuItem Header="Remove" Click="RemoveTile_Click"/>
+                    </ContextMenu>
+                </Border.ContextMenu>
+                <Grid Margin="8">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="*"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+                    <Image Source="{Binding Icon}" Stretch="Uniform"
+                           MaxWidth="48" MaxHeight="48" RenderOptions.BitmapScalingMode="HighQuality"
+                           HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                    <TextBlock Grid.Row="1" Text="{Binding Name}" Foreground="{DynamicResource TileTextBrush}"
+                               FontSize="12" TextAlignment="Center" TextWrapping="Wrap"
+                               TextTrimming="CharacterEllipsis" MaxHeight="32"
+                               Margin="0,6,0,0"/>
+                </Grid>
+            </Border>
+        </DataTemplate>
+    </Window.Resources>
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <Border Grid.Row="0" Background="{DynamicResource HeaderBrush}" Padding="16,10"
+                BorderBrush="#1A1A1A" BorderThickness="0,0,0,1">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+                <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                    <TextBlock Text="AltSpace" FontSize="17" FontWeight="SemiBold"
+                               Foreground="{DynamicResource TextPrimaryBrush}"/>
+                    <TextBlock Text="  Esc — close   ·   drag &amp; drop .exe/.lnk to add   ·   drag tiles to rearrange"
+                               FontSize="12" Foreground="{DynamicResource TextSecondaryBrush}"
+                               VerticalAlignment="Center" Margin="10,1,0,0"/>
+                </StackPanel>
+                <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
+                    <TextBlock x:Name="StatusText" Text="" FontSize="12" Foreground="{DynamicResource StatusBrush}"
+                               VerticalAlignment="Center" TextTrimming="CharacterEllipsis" MaxWidth="360" Margin="0,0,12,0"/>
+                    <Button x:Name="AddTileButton" Content="+ Add tile" Style="{StaticResource HeaderButtonStyle}"
+                            Click="AddTileButton_Click" Margin="0,0,8,0"/>
+                    <Button x:Name="SettingsButton" Content="Settings" Style="{StaticResource HeaderButtonStyle}"
+                            Click="SettingsButton_Click"/>
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <Grid x:Name="TileHost" Grid.Row="1" ClipToBounds="True">
+            <Grid x:Name="TileGrid" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+            <Grid x:Name="OverlayGrid" HorizontalAlignment="Center" VerticalAlignment="Center" IsHitTestVisible="False"/>
+            <Canvas x:Name="GhostCanvas" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" IsHitTestVisible="False"/>
+        </Grid>
+
+        <Grid x:Name="SettingsOverlay" Grid.Row="0" Grid.RowSpan="2" Background="#80000000"
+              Visibility="Collapsed" MouseLeftButtonDown="SettingsOverlay_MouseDown">
+            <Border x:Name="SettingsPanel" Width="460" HorizontalAlignment="Center" VerticalAlignment="Center"
+                    Background="{DynamicResource HeaderBrush}" BorderBrush="{DynamicResource AccentBrush}"
+                    BorderThickness="1" CornerRadius="6" Padding="24">
+                <StackPanel>
+                    <TextBlock Text="Settings" FontSize="20" FontWeight="SemiBold"
+                               Foreground="{DynamicResource TextPrimaryBrush}"/>
+
+                    <TextBlock Text="Background transparency" FontSize="12"
+                               Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,18,0,4"/>
+                    <Slider x:Name="OpacitySlider" Minimum="0" Maximum="5" TickFrequency="1"
+                            IsSnapToTickEnabled="True" IsMoveToPointEnabled="True"
+                            VerticalAlignment="Center" ValueChanged="OpacitySlider_ValueChanged"/>
+                    <TextBlock x:Name="OpacityLabel" Text="100%" FontSize="12"
+                               Foreground="{DynamicResource TextSecondaryBrush}"/>
+
+                    <TextBlock Text="Theme" FontSize="12"
+                               Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,18,0,8"/>
+                    <WrapPanel x:Name="ThemeButtonsPanel"/>
+
+                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,26,0,0">
+                        <Button Content="Kill App" Style="{StaticResource HeaderButtonStyle}"
+                                Click="KillApp_Click" Margin="0,0,8,0"/>
+                        <Button Content="Close" Style="{StaticResource HeaderButtonStyle}"
+                                Click="CloseSettings_Click"/>
+                    </StackPanel>
+                </StackPanel>
+            </Border>
+        </Grid>
+    </Grid>
+</Window>

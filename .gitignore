@@ -1,0 +1,22 @@
+# Build output
+**/bin/
+**/obj/
+**/publish/
+dist/**/*.exe
+*.pdb
+*.tmp
+*.bak
+*.log
+out.txt
+err.txt
+
+# IDE / user files
+.vs/
+*.user
+*.suo
+
+# Runtime data (never commit user or test data)
+**/Alarms/*.mp3
+**/Alarms/*.wav
+**/Alarms/*.wma
+**/Alarms/*.m4a

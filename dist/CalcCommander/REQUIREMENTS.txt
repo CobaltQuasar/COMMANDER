@@ -1,0 +1,50 @@
+CALC COMMANDER - REQUIREMENTS
+=============================
+
+OPERATING SYSTEM
+- Windows 10 (64-bit) or Windows 11 (64-bit).
+
+RUNTIME (NOT INCLUDED IN THIS DISTRIBUTION)
+- Microsoft .NET Desktop Runtime 10.0 (x64), including WindowsDesktop.App 10.0.x.
+- Download: https://dotnet.microsoft.com/download/dotnet/10.0
+- Install via winget: winget install Microsoft.DotNet.DesktopRuntime.10
+- This is a framework-dependent single-file build; the .NET runtime is NOT bundled.
+- No third-party libraries are used.
+
+HARDWARE
+- 64-bit x64 processor.
+- 1280 x 720 or larger display recommended.
+- Less than 5 MB free disk space.
+
+PERMISSIONS
+- Runs as a normal user; administrator rights are not required.
+- System tray / notification area access for background operation.
+- The optional "Start with Windows" setting writes a per-user HKCU Run entry.
+- Write access to %APPDATA%\CalcCommander for settings and tape history.
+
+USAGE
+- No installation required. Run CalcCommander.exe.
+- Calc Commander starts hidden in the system tray.
+- Default global hotkey: Alt+C shows or hides the calculator popup.
+  The hotkey is rebindable in Settings (F12); use Alt and/or Shift plus a key.
+  Ctrl and Windows-key combinations are not allowed.
+- Press F12 or the SETTINGS button for: theme, tape persistence, Start with Windows,
+  and hotkey rebinding.
+- Press F1 for the full keyboard reference.
+
+CALCULATOR
+- Type an expression and press Enter; the result appears live above the tape.
+- Operators: + - * / ^ and parentheses. x, X, and the multiplication/division
+  symbols are accepted; thousands separators (commas) are ignored.
+- Constants: pi, e
+- Functions: sqrt(x), abs(x), round(x), floor(x), ceil(x), ln(x), log(x) (base 10),
+  sin(x), cos(x), tan(x) (radians)
+- Tape: last 50 calculations, newest first. Click a row to reuse its expression.
+  Right-click a row to reuse, copy the result, or delete it.
+- Ctrl+C copies the current result (or selected input text).
+- Up / Down recall previous / next tape expression.
+- Esc hides the popup. F1 shows help.
+
+DATA
+- Settings: %APPDATA%\CalcCommander\settings.json
+- Tape:     %APPDATA%\CalcCommander\tape.json (when tape persistence is ON)

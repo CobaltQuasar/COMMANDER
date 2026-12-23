@@ -1,0 +1,35 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <UseWPF>true</UseWPF>
+    <UseWindowsForms>true</UseWindowsForms>
+    <AssemblyName>GlyphCommander</AssemblyName>
+    <RootNamespace>GlyphCommander</RootNamespace>
+    <LangVersion>latest</LangVersion>
+    <Version>1.0.0</Version>
+    <Product>Glyph Commander</Product>
+    <AssemblyTitle>Glyph Commander</AssemblyTitle>
+    <ApplicationIcon>GlyphCommander.ico</ApplicationIcon>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="AvalonEdit" Version="6.3.1.120" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Resource Include="GlyphCommander.ico" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <EmbeddedResource Include="Syntax\*.xshd" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\CommanderCore\CommanderCore.csproj" />
+  </ItemGroup>
+
+</Project>
+

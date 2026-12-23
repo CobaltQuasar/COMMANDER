@@ -1,0 +1,353 @@
+﻿<Window x:Class="GlyphCommander.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:avalonEdit="http://icsharpcode.net/sharpdevelop/avalonedit"
+        Title="GLYPH COMMANDER"
+        Width="1100" Height="720" MinWidth="760" MinHeight="480"
+        WindowStartupLocation="CenterScreen"
+        WindowStyle="None" AllowsTransparency="True" ResizeMode="CanResize"
+        Background="Transparent" UseLayoutRounding="True" SnapsToDevicePixels="True"
+        AllowDrop="True"
+        PreviewKeyDown="Window_PreviewKeyDown"
+        PreviewDragOver="Window_PreviewDragOver"
+        PreviewDrop="Window_PreviewDrop"
+        Activated="Window_Activated"
+        Closing="Window_Closing"
+        Closed="Window_Closed"
+        SourceInitialized="Window_SourceInitialized"
+        Loaded="Window_Loaded">
+
+    <Window.Resources>
+        <Style x:Key="FuncButtonStyle" TargetType="Button">
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="Foreground" Value="{DynamicResource TextPrimaryBrush}"/>
+            <Setter Property="BorderBrush" Value="Transparent"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="Padding" Value="6,2"/>
+            <Setter Property="Margin" Value="0,0,2,0"/>
+            <Setter Property="FontFamily" Value="Consolas"/>
+            <Setter Property="FontSize" Value="12"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="Bd"
+                                Background="{TemplateBinding Background}"
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}"
+                                Padding="{TemplateBinding Padding}">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="Bd" Property="Background" Value="{DynamicResource TileHoverFillBrush}"/>
+                                <Setter TargetName="Bd" Property="BorderBrush" Value="{DynamicResource AccentBrush}"/>
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter TargetName="Bd" Property="Background" Value="{DynamicResource AccentBrush}"/>
+                                <Setter Property="Foreground" Value="{DynamicResource SelectionTextBrush}"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="TabCloseButtonStyle" TargetType="Button">
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="BorderBrush" Value="Transparent"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Width" Value="16"/>
+            <Setter Property="Height" Value="16"/>
+            <Setter Property="Padding" Value="0"/>
+            <Setter Property="Margin" Value="6,0,0,0"/>
+            <Setter Property="FontFamily" Value="Consolas"/>
+            <Setter Property="FontSize" Value="12"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="Bd"
+                                Background="{TemplateBinding Background}"
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="Bd" Property="Background" Value="{DynamicResource TileHoverFillBrush}"/>
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter TargetName="Bd" Property="Background" Value="{DynamicResource AccentBrush}"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="StatusButtonStyle" TargetType="Button">
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="Foreground" Value="{DynamicResource TextPrimaryBrush}"/>
+            <Setter Property="BorderBrush" Value="Transparent"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="Padding" Value="6,1"/>
+            <Setter Property="Margin" Value="8,0,0,0"/>
+            <Setter Property="FontFamily" Value="Consolas"/>
+            <Setter Property="FontSize" Value="12"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="Bd"
+                                Background="{TemplateBinding Background}"
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}"
+                                Padding="{TemplateBinding Padding}">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="Bd" Property="Background" Value="{DynamicResource TileHoverFillBrush}"/>
+                                <Setter TargetName="Bd" Property="BorderBrush" Value="{DynamicResource AccentBrush}"/>
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter TargetName="Bd" Property="Background" Value="{DynamicResource AccentBrush}"/>
+                                <Setter Property="Foreground" Value="{DynamicResource SelectionTextBrush}"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="SettingsSectionStyle" TargetType="TextBlock">
+            <Setter Property="Foreground" Value="{DynamicResource AccentBrush}"/>
+            <Setter Property="FontFamily" Value="Consolas"/>
+            <Setter Property="FontSize" Value="13"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+            <Setter Property="Margin" Value="0,12,0,5"/>
+        </Style>
+
+        <Style x:Key="SettingsNoteStyle" TargetType="TextBlock">
+            <Setter Property="Foreground" Value="{DynamicResource TextSecondaryBrush}"/>
+            <Setter Property="FontFamily" Value="Consolas"/>
+            <Setter Property="FontSize" Value="12"/>
+            <Setter Property="FontWeight" Value="Normal"/>
+            <Setter Property="TextWrapping" Value="Wrap"/>
+            <Setter Property="Margin" Value="0,0,0,4"/>
+        </Style>
+
+        <Style x:Key="StatusTextStyle" TargetType="TextBlock">
+            <Setter Property="Foreground" Value="{DynamicResource TextSecondaryBrush}"/>
+            <Setter Property="FontFamily" Value="Consolas"/>
+            <Setter Property="FontSize" Value="12"/>
+            <Setter Property="Margin" Value="10,0,0,0"/>
+            <Setter Property="VerticalAlignment" Value="Center"/>
+        </Style>
+    </Window.Resources>
+
+    <Border x:Name="RootBorder"
+            Background="{DynamicResource WindowBackgroundBrush}"
+            BorderBrush="{DynamicResource AccentBrush}"
+            BorderThickness="1">
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+
+            <Border Grid.Row="0" x:Name="HeaderBar" Height="34"
+                    Background="{DynamicResource HeaderBackgroundBrush}"
+                    BorderBrush="{DynamicResource SubtleBorderBrush}"
+                    BorderThickness="0,0,0,1"
+                    MouseLeftButtonDown="Header_MouseLeftButtonDown">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+                    <TextBlock Grid.Column="0" Text="GLYPH COMMANDER"
+                               FontFamily="Consolas" FontSize="15" FontWeight="Bold"
+                               Foreground="{DynamicResource TextPrimaryBrush}"
+                               VerticalAlignment="Center" Margin="10,0,0,0"/>
+                    <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center" Margin="0,0,6,0">
+                        <Button x:Name="SettingsButton" Content="SETTINGS" Style="{StaticResource SmallButtonStyle}"
+                                Height="22" Margin="0,0,6,0" Click="SettingsButton_Click" ToolTip="Settings (F12)"/>
+                        <Button x:Name="MinButton" Content="_" Style="{StaticResource HeaderButtonStyle}"
+                                Click="MinButton_Click" ToolTip="Minimize"/>
+                        <Button x:Name="MaxButton" Content="&#x25A1;" Style="{StaticResource HeaderButtonStyle}"
+                                Click="MaxButton_Click" ToolTip="Maximize / Restore"/>
+                        <Button x:Name="CloseButton" Content="X" Style="{StaticResource HeaderButtonStyle}"
+                                Click="CloseButton_Click" ToolTip="Hide to tray"/>
+                    </StackPanel>
+                </Grid>
+            </Border>
+
+            <Border Grid.Row="1" Background="{DynamicResource HeaderBackgroundBrush}"
+                    BorderBrush="{DynamicResource SubtleBorderBrush}" BorderThickness="0,0,0,1">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+                    <ScrollViewer x:Name="TabScroll" Grid.Column="0"
+                                  HorizontalScrollBarVisibility="Hidden" VerticalScrollBarVisibility="Disabled"
+                                  PreviewMouseWheel="TabScroll_PreviewMouseWheel">
+                        <StackPanel x:Name="TabStrip" Orientation="Horizontal" VerticalAlignment="Bottom"/>
+                    </ScrollViewer>
+                    <Button x:Name="NewTabButton" Grid.Column="1" Content="+"
+                            Style="{StaticResource HeaderButtonStyle}"
+                            Width="28" Height="22" Margin="4,2,4,2"
+                            Click="NewTabButton_Click" ToolTip="New Tab (F10)"/>
+                </Grid>
+            </Border>
+
+            <Grid Grid.Row="2">
+                <avalonEdit:TextEditor x:Name="Editor"
+                                       FontFamily="Consolas"
+                                       ShowLineNumbers="True"
+                                       WordWrap="False"
+                                       Background="Transparent"
+                                       Foreground="{DynamicResource TextPrimaryBrush}"
+                                       HorizontalScrollBarVisibility="Auto"
+                                       VerticalScrollBarVisibility="Auto"
+                                       Padding="2,2,0,0"
+                                       BorderThickness="0"/>
+                <Border x:Name="ToastBorder" Visibility="Collapsed"
+                        HorizontalAlignment="Right" VerticalAlignment="Top"
+                        Margin="0,8,22,0" Padding="8,3"
+                        Background="{DynamicResource HeaderBackgroundBrush}"
+                        BorderBrush="{DynamicResource AccentBrush}" BorderThickness="1"
+                        IsHitTestVisible="False">
+                    <TextBlock x:Name="ToastText" FontFamily="Consolas" FontSize="12" FontWeight="Bold"
+                               Foreground="{DynamicResource TextPrimaryBrush}"/>
+                </Border>
+            </Grid>
+
+            <Border Grid.Row="3" Background="{DynamicResource HeaderBackgroundBrush}"
+                    BorderBrush="{DynamicResource SubtleBorderBrush}" BorderThickness="0,1,0,0"
+                    Padding="8,2">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+                    <TextBlock x:Name="StatusPathText" Grid.Column="0"
+                               Foreground="{DynamicResource TextSecondaryBrush}"
+                               FontFamily="Consolas" FontSize="12" FontWeight="Bold"
+                               VerticalAlignment="Center" TextTrimming="CharacterEllipsis"/>
+                    <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
+                        <TextBlock x:Name="DiffAddedText" Text="+0" Foreground="{DynamicResource DiffAddedBrush}"
+                                   FontFamily="Consolas" FontSize="12" FontWeight="Bold"
+                                   Margin="10,0,0,0" VerticalAlignment="Center"/>
+                        <TextBlock x:Name="DiffRemovedText" Text="&#x2212;0" Foreground="{DynamicResource DiffRemovedBrush}"
+                                   FontFamily="Consolas" FontSize="12" FontWeight="Bold"
+                                   Margin="6,0,0,0" VerticalAlignment="Center"/>
+                        <TextBlock x:Name="CaretText" Text="Ln 1, Col 1" Style="{StaticResource StatusTextStyle}"/>
+                        <TextBlock x:Name="LinesText" Text="Lines: 1" Style="{StaticResource StatusTextStyle}"/>
+                        <TextBlock x:Name="EncodingText" Text="UTF-8" Style="{StaticResource StatusTextStyle}"/>
+                        <TextBlock x:Name="EolText" Text="CRLF" Style="{StaticResource StatusTextStyle}"/>
+                        <Button x:Name="LanguageButton" Content="LANG: Plain Text"
+                                Style="{StaticResource StatusButtonStyle}" Click="LanguageButton_Click"
+                                ToolTip="Change syntax language for this tab"/>
+                    </StackPanel>
+                </Grid>
+            </Border>
+
+            <Border Grid.Row="4" Background="{DynamicResource HeaderBackgroundBrush}"
+                    BorderBrush="{DynamicResource SubtleBorderBrush}" BorderThickness="0,1,0,0"
+                    Padding="4,2">
+                <WrapPanel x:Name="FunctionBarPanel" Orientation="Horizontal"/>
+            </Border>
+
+            <Grid x:Name="SettingsOverlay" Grid.RowSpan="5" Visibility="Collapsed"
+                  Background="{DynamicResource OverlayBrush}" Panel.ZIndex="50"
+                  MouseLeftButtonDown="SettingsOverlay_MouseLeftButtonDown">
+                <Border x:Name="SettingsPanel" Width="680" MaxHeight="640"
+                        HorizontalAlignment="Center" VerticalAlignment="Center"
+                        Background="{DynamicResource OpaqueWindowBackgroundBrush}"
+                        BorderBrush="{DynamicResource AccentBrush}" BorderThickness="2">
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="*"/>
+                            <RowDefinition Height="Auto"/>
+                        </Grid.RowDefinitions>
+
+                        <Border Grid.Row="0" Background="{DynamicResource HeaderBackgroundBrush}"
+                                BorderBrush="{DynamicResource SubtleBorderBrush}" BorderThickness="0,0,0,1"
+                                Padding="6,3">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="Auto"/>
+                                    <ColumnDefinition Width="*"/>
+                                </Grid.ColumnDefinitions>
+                                <TextBlock Grid.Column="1" Text="SETTINGS"
+                                           FontFamily="Consolas" FontSize="14" FontWeight="Bold"
+                                           Foreground="{DynamicResource TextPrimaryBrush}"
+                                           HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                <Button Grid.Column="2" Content="X" Style="{StaticResource HeaderButtonStyle}"
+                                        HorizontalAlignment="Right" Click="CloseSettings_Click" ToolTip="Close (Esc)"/>
+                            </Grid>
+                        </Border>
+
+                        <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+                            <StackPanel Margin="16,2,16,10">
+                                <TextBlock Text="THEME" Style="{StaticResource SettingsSectionStyle}"/>
+                                <WrapPanel x:Name="ThemeOptionsPanel"/>
+
+                                <TextBlock Text="EDITOR BACKGROUND TRANSPARENCY" Style="{StaticResource SettingsSectionStyle}"/>
+                                <WrapPanel x:Name="OpacityOptionsPanel"/>
+                                <TextBlock Text="Only the editor background behind text becomes transparent. Chrome, tabs, controls, and text stay opaque. 0% = fully transparent; 100% = opaque."
+                                           Style="{StaticResource SettingsNoteStyle}"/>
+
+                                <TextBlock Text="SYNTAX HIGHLIGHTING" Style="{StaticResource SettingsSectionStyle}"/>
+                                <WrapPanel x:Name="SyntaxOptionsPanel"/>
+                                <TextBlock Text="Turned off automatically for documents larger than 2 MB."
+                                           Style="{StaticResource SettingsNoteStyle}"/>
+
+                                <TextBlock Text="FONT SIZE" Style="{StaticResource SettingsSectionStyle}"/>
+                                <WrapPanel x:Name="FontSizeOptionsPanel"/>
+
+                                <TextBlock Text="SHOW / HIDE HOTKEY" Style="{StaticResource SettingsSectionStyle}"/>
+                                <WrapPanel>
+                                    <Button x:Name="HotkeyButton" Style="{StaticResource OptionButtonStyle}"
+                                            Click="HotkeyButton_Click"/>
+                                    <TextBlock x:Name="HotkeyStatusText" VerticalAlignment="Center"
+                                               Foreground="{DynamicResource TextSecondaryBrush}"
+                                               FontFamily="Consolas" FontSize="12" FontWeight="Bold"
+                                               Margin="4,0,0,8" TextWrapping="Wrap"/>
+                                </WrapPanel>
+                                <TextBlock Text="Global hotkey to show or hide Glyph Commander. Use Alt and/or Shift with any key (including F-keys). Ctrl and Windows-key combinations are not allowed."
+                                           Style="{StaticResource SettingsNoteStyle}"/>
+
+                                <TextBlock Text="START WITH WINDOWS" Style="{StaticResource SettingsSectionStyle}"/>
+                                <WrapPanel x:Name="StartupOptionsPanel"/>
+
+                                <TextBlock Text="X and Alt+F4 hide Glyph Commander to the tray. It keeps running until you choose Exit from the tray icon menu. Unsaved tabs are snapshotted every few seconds for crash recovery."
+                                           Style="{StaticResource SettingsNoteStyle}" Margin="0,12,0,4"/>
+                            </StackPanel>
+                        </ScrollViewer>
+
+                        <Border Grid.Row="2" BorderBrush="{DynamicResource SubtleBorderBrush}" BorderThickness="0,1,0,0"
+                                Padding="16,8,16,12">
+                            <Button Content="CLOSE" Style="{StaticResource SmallButtonStyle}"
+                                    HorizontalAlignment="Right" Click="CloseSettings_Click"/>
+                        </Border>
+                    </Grid>
+                </Border>
+            </Grid>
+        </Grid>
+    </Border>
+</Window>

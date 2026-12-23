@@ -1,0 +1,38 @@
+SPACE COMMANDER - REQUIREMENTS
+==============================
+
+OPERATING SYSTEM
+- Windows 10 (64-bit) or Windows 11 (64-bit).
+
+RUNTIME (NOT INCLUDED IN THIS DISTRIBUTION)
+- Microsoft .NET Desktop Runtime 10.0 (x64), including WindowsDesktop.App 10.0.x.
+- Download: https://dotnet.microsoft.com/download/dotnet/10.0
+- Install via winget: winget install Microsoft.DotNet.DesktopRuntime.10
+- This is a framework-dependent single-file build; the .NET runtime is NOT bundled.
+
+HARDWARE
+- 64-bit x64 processor.
+- 1280 x 720 or larger display recommended (window is resizable; minimum 960 x 600).
+- Approximately 10 MB free disk space (plus the folders you manage).
+
+PERMISSIONS
+- Runs as a normal user; administrator rights are not required.
+- Read/write access to the folders you browse and modify.
+- A working Windows Recycle Bin for the F8 Delete operation.
+- System tray / notification area access for background operation.
+- The optional "Start with Windows" setting writes a per-user HKCU Run entry.
+
+USAGE
+- No installation required. Run SpaceCommander.exe.
+- Default global hotkey: Alt+S shows or hides Space Commander while it is running.
+  The hotkey is configurable in Settings (F12).
+- Closing the window (X) hides Space Commander to the system tray; the app keeps
+  running. Use the tray menu's Exit command or F10 to quit completely.
+- Launching SpaceCommander.exe again while hidden restores the existing window.
+- F12 or the SETTINGS button opens Settings: themes, show/hide hotkey,
+  Start with Windows, hidden/system file visibility, and remember last folders.
+- Right-click a file/folder for Open, View, Edit in Notepad, Open in Explorer,
+  Open Terminal Here, Copy Full Path, Rename, Delete, New Folder, and Properties.
+- Ctrl+G opens the Go To Folder prompt.
+- Alt+Left / Alt+Right navigate each pane's folder history.
+- F1 shows the full keyboard reference.

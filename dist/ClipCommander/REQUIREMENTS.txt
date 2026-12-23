@@ -1,0 +1,61 @@
+CLIP COMMANDER - REQUIREMENTS
+=============================
+
+OPERATING SYSTEM
+- Windows 10 (64-bit) or Windows 11 (64-bit).
+
+RUNTIME (NOT INCLUDED IN THIS DISTRIBUTION)
+- Microsoft .NET Desktop Runtime 10.0 (x64), including WindowsDesktop.App 10.0.x.
+- Download: https://dotnet.microsoft.com/download/dotnet/10.0
+- Install via winget: winget install Microsoft.DotNet.DesktopRuntime.10
+- This is a framework-dependent single-file build; the .NET runtime is NOT bundled.
+- No third-party libraries are used.
+
+HARDWARE
+- 64-bit x64 processor.
+- 1280 x 720 or larger display recommended.
+- Approximately 10 MB free disk space, plus clipboard history/image storage under
+  %APPDATA%\ClipCommander (default limits: 200 entries, 50 MB of image clips).
+
+PERMISSIONS
+- Runs as a normal user; administrator rights are not required.
+- System tray / notification area access for background operation.
+- The optional "Start with Windows" setting writes a per-user HKCU Run entry.
+- Write access to %APPDATA%\ClipCommander for history, images, and settings.
+
+USAGE
+- No installation required. Run ClipCommander.exe.
+- Clip Commander starts hidden in the system tray and listens for new clipboard copies.
+- Default global hotkey: Alt+V shows or hides the clipboard history popup.
+  The hotkey is rebindable in Settings (F12); use Alt and/or Shift plus a key.
+  Ctrl and Windows-key combinations are not allowed.
+- Type to filter the history. Up/Down/PageUp/PageDown select a row.
+- Enter or click a row copies the clip back to the clipboard and hides the popup.
+- Delete removes the selected entry.
+- Right-click a row for Copy, Pin to top / Unpin, and Delete.
+- Esc hides the popup. F12 opens Settings. F1 shows help.
+- Tray menu: Show Clipboard History, Pause/Resume Capture, Settings, Clear History, Exit.
+
+CAPTURE
+- Captures text and images copied while Clip Commander is running.
+- Text clips up to 200,000 characters; images are stored as PNG files.
+- Duplicate copies move the existing entry to the top instead of duplicating it.
+- Pinned entries stay at the top and are never pruned.
+- Oldest unpinned entries are pruned first when the history limit or image storage
+  cap is exceeded.
+- Pause capture from the tray menu or Settings to ignore sensitive copies.
+  Pausing is session-only and resets when Clip Commander restarts.
+- Everything is stored locally; Clip Commander performs no network access.
+
+CONFIGURABLE SETTINGS
+- Theme: Dark, Dark Blue, BIOS Blue (default), Light.
+- Capture on/off (pause), image clips on/off.
+- History limit: 50, 100, 200 (default), 500, 1000 entries.
+- Image storage cap: 25, 50 (default), 100, 200 MB.
+- Start with Windows on/off.
+- Show/hide hotkey rebinding.
+
+DATA
+- Settings: %APPDATA%\ClipCommander\settings.json
+- History:  %APPDATA%\ClipCommander\history.json
+- Images:   %APPDATA%\ClipCommander\images\

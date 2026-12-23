@@ -1,0 +1,94 @@
+KRYPT COMMANDER - REQUIREMENTS
+==============================
+
+OPERATING SYSTEM
+- Windows 10 (64-bit) or Windows 11 (64-bit).
+
+RUNTIME (NOT INCLUDED IN THIS DISTRIBUTION)
+- Microsoft .NET Desktop Runtime 10.0 (x64), including WindowsDesktop.App 10.0.x.
+- Download: https://dotnet.microsoft.com/download/dotnet/10.0
+- Install via winget: winget install Microsoft.DotNet.DesktopRuntime.10
+- This is a framework-dependent single-file build; the .NET runtime is NOT bundled.
+- No third-party libraries are used (encryption uses the .NET BCL).
+
+HARDWARE
+- 64-bit x64 processor.
+- 1280 x 720 or larger display recommended.
+- Less than 5 MB free disk space.
+
+PERMISSIONS
+- Runs as a normal user; administrator rights are not required.
+- System tray / notification area access for background operation.
+- The optional "Start with Windows" setting writes a per-user HKCU Run entry.
+- Write access to %APPDATA%\KryptCommander for settings and the local vault.
+
+USAGE
+- No installation required. Run KryptCommander.exe.
+- Krypt Commander starts hidden in the system tray.
+- Default global hotkey: Alt+X shows or hides Krypt Commander.
+  The hotkey is rebindable in Settings (F12); use Alt and/or Shift plus a key.
+  Ctrl and Windows-key combinations are not allowed.
+- Esc hides the popup. Ctrl+L locks everything now. F12 opens Settings. F1 shows help.
+- Tray menu: Show, Lock All, Settings, Exit.
+- Window is excluded from screen capture / screen sharing where Windows supports it
+  (WDA_EXCLUDEFROMCAPTURE).
+
+TIERS (all notes have an unencrypted NAME so you can identify them)
+- OPEN    No encryption. Fields: Name, URL, Notes. Stored as plaintext on disk.
+          Username/email and password fields are unavailable for OPEN notes.
+- KEY     Protected by a 4-digit code. No recovery.
+          Warning: only 10,000 combinations; weak against offline guessing.
+- MASTER  Protected by a strong master password: minimum 8 characters with
+          uppercase, lowercase, digit, and symbol. Recoverable with a recovery key.
+- UNIQUE  Protected by its own per-note password (same complexity rules as MASTER),
+          asked every time the note is opened. No recovery.
+
+  Secured notes (KEY, MASTER, UNIQUE) encrypt URL, username/email, password, and Notes.
+  Locked secured notes show random cryptic ASCII-string previews (cosmetic only).
+  Search matches note NAMES for all notes and URLs of OPEN notes only.
+
+ENCRYPTION
+- AES-256-GCM authenticated encryption (random 96-bit nonce, 16-byte tag).
+- PBKDF2-HMAC-SHA256 key derivation, 600,000 iterations, random salts.
+- Envelope encryption: a random 256-bit data key per tier is wrapped by the tier
+  password. Changing a master password re-wraps the key only.
+- Each KEY/MASTER note uses its tier key with a fresh nonce. Each UNIQUE note uses
+  a key derived from its own password and per-note salt.
+- No network access. No telemetry. No cloud sync.
+
+UNLOCKING, GRACE PERIOD, LOCKING
+- Opening a locked KEY note asks for the 4-digit KEY code once; the KEY tier then
+  stays unlocked while visible and during the grace period after hiding.
+- Opening a locked MASTER note asks for the master password once (or the recovery
+  key via "FORGOT MASTER PASSWORD?"); the MASTER tier stays unlocked while visible
+  and during the grace period after hiding.
+- UNIQUE notes ask for their own password every time they are opened.
+- Grace period after hiding: selectable 2, 4, 6, 10, 12 (default), 18, 21, 24, 30,
+  36, 42 seconds, or 2, 4, 6, 12 minutes. When it expires, unlocked tiers lock.
+- Manual lock (Ctrl+L, LOCK ALL, tray Lock All), Windows session lock, and suspend
+  lock immediately.
+- While hidden with a copied secret from Krypt Commander still on the clipboard,
+  a harsh warning beep plays once per second until you return, the clipboard changes,
+  or the vault locks. The clipboard is cleared when the vault locks.
+- Copy buttons for username/password use a generated 24-character password option;
+  clipboard copies request exclusion from Windows clipboard history / cloud clipboard.
+- If the grace period expires while a note has unsaved changes, the dirty changes
+  are discarded (the previously saved encrypted note is untouched) and a distinct
+  Necron-style discard sound plays.
+- Closing/leaving a dirty note, Lock All, Delete, and Exit ask Save/Discard/Cancel.
+- A "Decrypting..." / "Encrypting..." overlay appears during key derivation and
+  encryption, with a short minimum display time.
+
+RECOVERY KEY (MASTER ONLY)
+- Generated when the master password is set up and shown once; save it offline.
+- Recovers MASTER notes only. KEY and UNIQUE notes have no recovery.
+- "FORGOT MASTER PASSWORD?" accepts the recovery key and requires setting a new
+  master password. The recovery key remains valid until regenerated.
+- Settings lets you change master password, change KEY code, regenerate the
+  recovery key, and change passwords/tiers per note.
+- If both the master password and recovery key are lost, MASTER notes are
+  unrecoverable.
+
+DATA
+- Settings: %APPDATA%\KryptCommander\settings.json
+- Vault:    %APPDATA%\KryptCommander\vault.json (encrypted blobs + unencrypted note names)

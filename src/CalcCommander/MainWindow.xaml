@@ -1,0 +1,163 @@
+﻿<Window x:Class="CalcCommander.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="CALC COMMANDER"
+        Width="560" Height="650"
+        WindowStyle="None" ResizeMode="NoResize" ShowInTaskbar="False"
+        Topmost="True" WindowStartupLocation="CenterScreen"
+        Background="{DynamicResource WindowBackgroundBrush}"
+        Foreground="{DynamicResource TextPrimaryBrush}"
+        FontFamily="Consolas" FontSize="14" FontWeight="Bold"
+        UseLayoutRounding="True" SnapsToDevicePixels="True"
+        PreviewKeyDown="Window_PreviewKeyDown"
+        Deactivated="Window_Deactivated"
+        Closing="Window_Closing"
+        Closed="Window_Closed">
+
+    <Border x:Name="RootBorder"
+            Background="{DynamicResource WindowBackgroundBrush}"
+            BorderBrush="{DynamicResource AccentBrush}"
+            BorderThickness="1">
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+            </Grid.RowDefinitions>
+
+            <Border Grid.Row="0" Height="32"
+                    Background="{DynamicResource HeaderBackgroundBrush}"
+                    BorderBrush="{DynamicResource SubtleBorderBrush}"
+                    BorderThickness="0,0,0,1">
+                <Grid>
+                    <TextBlock Text="CALC COMMANDER"
+                               FontFamily="Consolas" FontSize="14" FontWeight="Bold"
+                               Foreground="{DynamicResource TextPrimaryBrush}"
+                               VerticalAlignment="Center" Margin="10,0,0,0"/>
+                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center" Margin="0,0,6,0">
+                        <Button x:Name="SettingsButton" Content="SETTINGS" Style="{StaticResource SmallButtonStyle}"
+                                Height="21" Margin="0,0,6,0" Click="SettingsButton_Click" ToolTip="Settings (F12)"/>
+                        <Button Content="X" Style="{StaticResource HeaderButtonStyle}" Height="19"
+                                Click="HideButton_Click" ToolTip="Hide (Esc)"/>
+                    </StackPanel>
+                </Grid>
+            </Border>
+
+            <Grid Grid.Row="1" Margin="12,10,12,8">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+
+                <TextBox x:Name="ExprBox" Grid.Row="0"
+                         Style="{StaticResource BiosTextBoxStyle}"
+                         FontSize="22" Height="46" Padding="8,4"
+                         VerticalContentAlignment="Center"
+                         BorderBrush="{DynamicResource AccentBrush}"
+                         Background="{DynamicResource TileFillBrush}"
+                         TextChanged="ExprBox_TextChanged"/>
+
+                <TextBlock x:Name="PreviewText" Grid.Row="1"
+                           FontFamily="Consolas" FontSize="26" FontWeight="Bold"
+                           Foreground="{DynamicResource AccentBrush}"
+                           HorizontalAlignment="Right" VerticalAlignment="Center"
+                           MinHeight="38" Margin="0,6,2,0"
+                           TextTrimming="CharacterEllipsis"/>
+
+                <Grid Grid.Row="2" Margin="0,4,0,4">
+                    <TextBlock Text="TAPE" Style="{StaticResource SettingsSectionStyle}" Margin="0,4,0,4" VerticalAlignment="Center"/>
+                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center">
+                        <Button Content="COPY RESULT" Style="{StaticResource SmallButtonStyle}"
+                                Height="22" Padding="8,2" Margin="0,0,6,0" Click="CopyResult_Click"
+                                ToolTip="Copy the current result (Ctrl+C)"/>
+                        <Button Content="CLEAR TAPE" Style="{StaticResource SmallButtonStyle}"
+                                Height="22" Padding="8,2" Click="ClearTape_Click"/>
+                    </StackPanel>
+                </Grid>
+
+                <ScrollViewer x:Name="TapeScroll" Grid.Row="3"
+                              VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+                    <StackPanel x:Name="TapePanel"/>
+                </ScrollViewer>
+
+                <StackPanel Grid.Row="4" Margin="0,6,0,0">
+                    <TextBlock x:Name="StatusText" FontFamily="Consolas" FontSize="11" FontWeight="Bold"
+                               Foreground="{DynamicResource AccentBrush}" Height="15"/>
+                    <TextBlock FontFamily="Consolas" FontSize="10" FontWeight="Normal"
+                               Foreground="{DynamicResource TextSecondaryBrush}" TextWrapping="Wrap"
+                               Text="Enter = evaluate &amp; add to tape   Ctrl+C = copy result   Up = previous expression   Esc = hide   F12 = settings   F1 = help"/>
+                </StackPanel>
+            </Grid>
+
+            <Grid x:Name="SettingsOverlay" Grid.RowSpan="2" Visibility="Collapsed"
+                  Background="{DynamicResource OverlayBrush}" Panel.ZIndex="50"
+                  MouseLeftButtonDown="SettingsOverlay_MouseLeftButtonDown">
+                <Border x:Name="SettingsPanel" Width="510" MaxHeight="600"
+                        HorizontalAlignment="Center" VerticalAlignment="Center"
+                        Background="{DynamicResource OpaqueWindowBackgroundBrush}"
+                        BorderBrush="{DynamicResource AccentBrush}" BorderThickness="2">
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="*"/>
+                            <RowDefinition Height="Auto"/>
+                        </Grid.RowDefinitions>
+
+                        <Border Grid.Row="0" Background="{DynamicResource HeaderBackgroundBrush}"
+                                BorderBrush="{DynamicResource SubtleBorderBrush}" BorderThickness="0,0,0,1"
+                                Padding="6,3">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="Auto"/>
+                                    <ColumnDefinition Width="*"/>
+                                </Grid.ColumnDefinitions>
+                                <TextBlock Grid.Column="1" Text="SETTINGS"
+                                           FontFamily="Consolas" FontSize="14" FontWeight="Bold"
+                                           Foreground="{DynamicResource TextPrimaryBrush}"
+                                           HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                <Button Grid.Column="2" Content="X" Style="{StaticResource HeaderButtonStyle}"
+                                        HorizontalAlignment="Right" Click="CloseSettings_Click"/>
+                            </Grid>
+                        </Border>
+
+                        <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+                            <StackPanel Margin="16,0,16,8">
+                                <TextBlock Text="THEME" Style="{StaticResource SettingsSectionStyle}"/>
+                                <WrapPanel x:Name="ThemeOptionsPanel"/>
+
+                                <TextBlock Text="TAPE HISTORY" Style="{StaticResource SettingsSectionStyle}"/>
+                                <WrapPanel x:Name="TapeOptionsPanel"/>
+                                <TextBlock Text="Tape entries are shown in the popup and can be clicked to reuse the expression."
+                                           Style="{StaticResource SettingsNoteStyle}"/>
+
+                                <TextBlock Text="START WITH WINDOWS" Style="{StaticResource SettingsSectionStyle}"/>
+                                <WrapPanel x:Name="StartupOptionsPanel"/>
+
+                                <TextBlock Text="SHOW / HIDE HOTKEY" Style="{StaticResource SettingsSectionStyle}"/>
+                                <WrapPanel>
+                                    <Button x:Name="HotkeyButton" Style="{StaticResource OptionButtonStyle}"
+                                            Click="HotkeyButton_Click"/>
+                                    <TextBlock x:Name="HotkeyStatusText" VerticalAlignment="Center"
+                                               Foreground="{DynamicResource TextSecondaryBrush}"
+                                               FontFamily="Consolas" FontSize="11" FontWeight="Bold"
+                                               Margin="4,0,0,6" TextWrapping="Wrap"/>
+                                </WrapPanel>
+                                <TextBlock Text="Global hotkey that shows or hides Calc Commander. Use Alt and/or Shift with any key. Ctrl and Windows-key combinations are not allowed."
+                                           Style="{StaticResource SettingsNoteStyle}"/>
+                            </StackPanel>
+                        </ScrollViewer>
+
+                        <Border Grid.Row="2" BorderBrush="{DynamicResource SubtleBorderBrush}" BorderThickness="0,1,0,0"
+                                Padding="16,8,16,10">
+                            <Button Content="CLOSE" Style="{StaticResource SmallButtonStyle}"
+                                    HorizontalAlignment="Right" Click="CloseSettings_Click"/>
+                        </Border>
+                    </Grid>
+                </Border>
+            </Grid>
+        </Grid>
+    </Border>
+</Window>

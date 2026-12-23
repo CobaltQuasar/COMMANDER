@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<SyntaxDefinition name="INI / Config" extensions=".ini;.cfg;.conf;.properties" xmlns="http://icsharpcode.net/sharpdevelop/syntaxdefinition/2008">
+  <Color name="Comment" foreground="Green" />
+  <Color name="Tag" foreground="Blue" fontWeight="bold" />
+  <Color name="Keyword" foreground="Red" />
+  <Color name="Operator" foreground="Black" />
+  <Color name="String" foreground="DarkGreen" />
+
+  <RuleSet>
+    <Rule color="Comment">^\s*[;#].*$</Rule>
+    <Span color="Tag" begin="^\s*\[" end="\]" />
+    <Rule color="Keyword">^\s*[^=:#\s][^=:#]*?(?=\s*[=:])</Rule>
+    <Rule color="Operator">\s*[=:]\s*</Rule>
+    <Rule color="String">[^=:#\s][^\r\n]*</Rule>
+  </RuleSet>
+</SyntaxDefinition>

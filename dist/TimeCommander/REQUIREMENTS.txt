@@ -1,0 +1,42 @@
+TIME COMMANDER - REQUIREMENTS
+=============================
+
+OPERATING SYSTEM
+- Windows 10 (64-bit) or Windows 11 (64-bit).
+
+RUNTIME (NOT INCLUDED IN THIS DISTRIBUTION)
+- Microsoft .NET Desktop Runtime 10.0 (x64), including WindowsDesktop.App 10.0.x.
+- Download: https://dotnet.microsoft.com/download/dotnet/10.0
+- Install via winget: winget install Microsoft.DotNet.DesktopRuntime.10
+- This is a framework-dependent single-file build; the .NET runtime is NOT bundled.
+
+HARDWARE
+- 64-bit x64 processor.
+- Audio output device for alarm sounds.
+- Windows Media Foundation / standard Windows media codecs for custom audio files.
+- 1280 x 720 or larger display recommended (window is resizable; minimum 1000 x 700).
+- Approximately 10 MB free disk space.
+
+PERMISSIONS
+- Runs as a normal user; administrator rights are not required.
+- System tray / notification area access for background operation.
+- The optional "Start with Windows" setting writes a per-user HKCU Run entry.
+- Write access to the application folder is used to create the Alarms subfolder.
+
+CUSTOM ALARM SOUNDS
+- Place audio files in the "Alarms" folder next to TimeCommander.exe.
+- Supported formats: .mp3, .wav, .wma, .m4a
+- The folder and a README.txt are created automatically on first run.
+- Built-in synthesized tones (Alarm Tone, Triple Beep, Chime, Siren) and Windows
+  system sounds are available without any external files.
+
+USAGE
+- No installation required. Run TimeCommander.exe.
+- Default global hotkey: Alt+T shows or hides Time Commander while it is running.
+- F12 opens Settings & Appearance: themes, hotkeys, snooze length, alarm volume,
+  auto-stop, clock display, Start with Windows, and backup export/import.
+- Closing the main window hides Time Commander to the system tray; alarms keep running.
+  Use the tray menu's "Exit" command to quit completely.
+- Press F1 for the full keyboard reference.
+- Alarms fire only while Time Commander is running (including in the tray).
+- The Alarms folder is the only place custom audio files need to be placed.

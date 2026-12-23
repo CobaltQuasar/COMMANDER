@@ -1,0 +1,150 @@
+<UserControl x:Class="SpaceCommander.PaneControl"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:local="clr-namespace:SpaceCommander"
+             FontFamily="Consolas"
+             FontSize="14"
+             FontWeight="Bold"
+             Background="{DynamicResource WindowBackgroundBrush}"
+             Foreground="{DynamicResource TextPrimaryBrush}"
+             PreviewMouseLeftButtonDown="Root_PreviewMouseLeftButtonDown">
+    <Border BorderBrush="{DynamicResource AccentBrush}"
+            BorderThickness="1"
+            Background="Transparent">
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+
+            <!-- Directory header -->
+            <Border Grid.Row="0" BorderThickness="0,0,0,1">
+                <Border.Style>
+                    <Style TargetType="Border">
+                        <Setter Property="Background" Value="{DynamicResource HeaderBackgroundBrush}"/>
+                        <Setter Property="BorderBrush" Value="{DynamicResource SubtleBorderBrush}"/>
+                        <Setter Property="TextElement.Foreground" Value="{DynamicResource TextSecondaryBrush}"/>
+                        <Style.Triggers>
+                            <DataTrigger Binding="{Binding IsActive}" Value="True">
+                                <Setter Property="Background" Value="{DynamicResource AccentBrush}"/>
+                                <Setter Property="TextElement.Foreground" Value="{DynamicResource SelectionTextBrush}"/>
+                            </DataTrigger>
+                        </Style.Triggers>
+                    </Style>
+                </Border.Style>
+                <Grid Margin="4,2">
+                    <TextBlock Text="{Binding DisplayPath}"
+                               TextTrimming="CharacterEllipsis"
+                               ToolTip="{Binding DisplayPath}"/>
+                </Grid>
+            </Border>
+
+            <!-- Column titles -->
+            <Border Grid.Row="1" BorderThickness="0,0,0,1"
+                    BorderBrush="{DynamicResource SubtleBorderBrush}"
+                    Background="{DynamicResource HeaderBackgroundBrush}"
+                    TextElement.Foreground="{DynamicResource TextSecondaryBrush}">
+                <Grid Margin="4,0">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="92"/>
+                        <ColumnDefinition Width="130"/>
+                    </Grid.ColumnDefinitions>
+                    <TextBlock Grid.Column="0" Text="Name"/>
+                    <TextBlock Grid.Column="1" Text="Size" HorizontalAlignment="Right" Margin="0,0,8,0"/>
+                    <TextBlock Grid.Column="2" Text="Modified" Margin="12,0,0,0"/>
+                </Grid>
+            </Border>
+
+            <!-- File list -->
+            <ListBox Grid.Row="2"
+                     x:Name="FileList"
+                     ItemsSource="{Binding Entries}"
+                     Background="Transparent"
+                     BorderThickness="0"
+                     Padding="0"
+                     SelectionMode="Single"
+                     ItemContainerStyle="{StaticResource FileRowItemStyle}"
+                     ScrollViewer.HorizontalScrollBarVisibility="Disabled"
+                     ScrollViewer.VerticalScrollBarVisibility="Auto"
+                     ScrollViewer.CanContentScroll="True"
+                     VirtualizingPanel.IsVirtualizing="True"
+                     VirtualizingPanel.VirtualizationMode="Recycling"
+                     SelectionChanged="FileList_SelectionChanged"
+                     MouseDoubleClick="FileList_MouseDoubleClick"
+                     PreviewMouseRightButtonDown="FileList_PreviewMouseRightButtonDown">
+                <ListBox.ContextMenu>
+                    <ContextMenu Opened="FileContextMenu_Opened">
+                        <MenuItem Header="Open" Tag="Open" InputGestureText="Enter" Click="FileContextMenu_Click"/>
+                        <MenuItem Header="View" Tag="View" InputGestureText="F3" Click="FileContextMenu_Click"/>
+                        <MenuItem Header="Edit in Notepad" Tag="Edit" InputGestureText="F4" Click="FileContextMenu_Click"/>
+                        <Separator Style="{StaticResource BiosMenuSeparatorStyle}"/>
+                        <MenuItem Header="Open Containing Folder in Explorer" Tag="OpenContaining" Click="FileContextMenu_Click"/>
+                        <MenuItem Header="Open Current Folder in Explorer" Tag="OpenExplorer" Click="FileContextMenu_Click"/>
+                        <MenuItem Header="Open Terminal Here" Tag="OpenTerminal" Click="FileContextMenu_Click"/>
+                        <MenuItem Header="Copy Full Path" Tag="CopyPath" Click="FileContextMenu_Click"/>
+                        <Separator Style="{StaticResource BiosMenuSeparatorStyle}"/>
+                        <MenuItem Header="Rename" Tag="Rename" InputGestureText="F2" Click="FileContextMenu_Click"/>
+                        <MenuItem Header="Delete" Tag="Delete" InputGestureText="F8" Click="FileContextMenu_Click"/>
+                        <MenuItem Header="New Folder" Tag="NewFolder" InputGestureText="F7" Click="FileContextMenu_Click"/>
+                        <Separator Style="{StaticResource BiosMenuSeparatorStyle}"/>
+                        <MenuItem Header="Properties" Tag="Properties" Click="FileContextMenu_Click"/>
+                    </ContextMenu>
+                </ListBox.ContextMenu>
+                <ListBox.ItemTemplate>
+                    <DataTemplate DataType="{x:Type local:FileEntry}">
+                        <Border BorderThickness="1"
+                                Background="{Binding RowBackground}"
+                                BorderBrush="{Binding RowBorderBrush}"
+                                TextElement.Foreground="{Binding RowForeground}"
+                                MouseEnter="FileRow_MouseEnter"
+                                MouseLeave="FileRow_MouseLeave">
+                            <Grid Margin="3,1">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="92"/>
+                                    <ColumnDefinition Width="130"/>
+                                </Grid.ColumnDefinitions>
+                                <TextBlock Grid.Column="0"
+                                           Text="{Binding Name}"
+                                           TextTrimming="CharacterEllipsis"
+                                           VerticalAlignment="Center"/>
+                                <TextBlock Grid.Column="1"
+                                           Text="{Binding SizeDisplay}"
+                                           HorizontalAlignment="Right"
+                                           Margin="0,0,8,0"
+                                           VerticalAlignment="Center"/>
+                                <TextBlock Grid.Column="2"
+                                           Text="{Binding ModifiedDisplay}"
+                                           Margin="12,0,0,0"
+                                           VerticalAlignment="Center"/>
+                            </Grid>
+                        </Border>
+                    </DataTemplate>
+                </ListBox.ItemTemplate>
+            </ListBox>
+
+            <!-- Pane footer -->
+            <Border Grid.Row="3" BorderThickness="0,1,0,0"
+                    BorderBrush="{DynamicResource SubtleBorderBrush}"
+                    Background="{DynamicResource HeaderBackgroundBrush}">
+                <Grid Margin="4,2">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+                    <TextBlock Grid.Row="0"
+                               Text="{Binding FooterLine1}"
+                               Foreground="{DynamicResource TextPrimaryBrush}"
+                               TextTrimming="CharacterEllipsis"
+                               ToolTip="{Binding FooterLine1}"/>
+                    <TextBlock Grid.Row="1"
+                               Text="{Binding FooterLine2}"
+                               Foreground="{DynamicResource TextSecondaryBrush}"/>
+                </Grid>
+            </Border>
+        </Grid>
+    </Border>
+</UserControl>

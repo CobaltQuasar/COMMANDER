@@ -1,0 +1,98 @@
+GLYPH COMMANDER - REQUIREMENTS
+==============================
+
+OPERATING SYSTEM
+- Windows 10 (64-bit) or Windows 11 (64-bit).
+
+RUNTIME (NOT INCLUDED IN THIS DISTRIBUTION)
+- Microsoft .NET Desktop Runtime 10.0 (x64), including WindowsDesktop.App 10.0.x.
+- Download: https://dotnet.microsoft.com/download/dotnet/10.0
+- Install via winget: winget install Microsoft.DotNet.DesktopRuntime.10
+- This is a framework-dependent single-file build; the .NET runtime is NOT bundled.
+- The editor component (AvalonEdit) is embedded inside GlyphCommander.exe; no extra
+  DLL files are required.
+
+HARDWARE
+- 64-bit x64 processor.
+- 1280 x 720 or larger display recommended (window is resizable; minimum 760 x 480).
+- Approximately 10 MB free disk space, plus space for the files you edit.
+- Recovery snapshots use a small amount of space under %APPDATA%\GlyphCommander.
+
+PERMISSIONS
+- Runs as a normal user; administrator rights are not required.
+- Read/write access to the files and folders you open or save.
+- System tray / notification area access for background operation.
+- The optional "Start with Windows" setting writes a per-user HKCU Run entry.
+- Write access to %APPDATA%\GlyphCommander for settings and recovery snapshots.
+
+EDITOR LIMITS
+- Maximum file size that can be opened: 10 MB (10,485,760 bytes). Larger files are refused.
+- Binary files (containing NUL bytes) are refused.
+- Syntax highlighting turns off automatically for documents larger than 2 MB.
+- Word wrap is disabled in this version.
+
+USAGE
+- No installation required. Run GlyphCommander.exe.
+- Default global hotkey: Alt+G shows or hides Glyph Commander while it is running.
+  The hotkey is rebindable in Settings (F12); use Alt and/or Shift plus a key.
+  Ctrl and Windows-key combinations are not allowed.
+- Closing the window (X) or pressing Alt+F4 hides Glyph Commander to the system tray
+  without closing your tabs. It keeps running until you choose Exit from the tray
+  icon menu. Quit only from the tray menu.
+- Launching GlyphCommander.exe again with files hands the paths to the existing
+  window and opens them as new tabs (or focuses an already-open tab).
+- Files can also be dragged and dropped onto the window to open them as tabs.
+- Standard editing shortcuts work: Ctrl+C, Ctrl+X, Ctrl+V, Ctrl+Z, Ctrl+Y, Ctrl+A.
+- Right-click the editor for Undo, Redo, Cut, Copy, Paste, Select All, Toggle Line
+  Comment, Cut Line, Paste Line, Find, Replace, and Go To Line.
+
+FUNCTION KEYS
+- F1   Help
+- F2   Save
+- F3   Save As
+- F4   Open files
+- F5   Find (Enter = next, Shift+Enter = previous)
+- F6   Replace (includes Replace All count)
+- F7   Go to line
+- F8   Cut current line
+- F9   Paste cut line below current line
+- F10  New tab
+- F11  Close tab
+- F12  Settings
+
+STATUS BAR
+- Shows the file path, +N -M line differences compared with the last save,
+  caret line/column, line count, encoding, line ending, and a clickable LANG button.
+- Click LANG to choose Auto-detected or override the syntax language for the tab.
+
+LANGUAGES
+- C, C++, C#, Java, JavaScript, TypeScript, Python, Lua, SQL, Go, JSON, XML,
+  HTML, CSS, PowerShell, Windows Batch, INI/Config, Markdown, Plain Text.
+- Auto-detected by file extension; can be overridden per tab from the LANG button.
+
+SETTINGS (F12 OR SETTINGS BUTTON)
+- Themes: Dark, Dark Blue, BIOS Blue (default), Light.
+- Editor background transparency: 0%, 20%, 40%, 60%, 80% (default), 100%.
+  Transparency applies only to the editor background behind text; chrome, tabs,
+  buttons, and text stay opaque. 0% uses a 1/255 hit-test guard so the window
+  still receives mouse input and remains clickable.
+- Syntax highlighting on/off.
+- Font size: 12, 14, 16, 18, 20, 24.
+- Show/hide global hotkey rebinding.
+- Start with Windows on/off.
+
+RECOVERY AND SAVING
+- Unsaved tabs are snapshotted every few seconds to
+  %APPDATA%\GlyphCommander\recovery and restored as modified tabs after a crash
+  or hard kill.
+- If Windows shuts down with unsaved changes, Glyph Commander cancels the shutdown
+  to ask Save All / Discard All / Cancel.
+- Closing a modified tab asks Save / Discard / Cancel.
+- Saves are atomic: a temporary file is written and then moved over the original.
+- If a file changes on disk externally, Glyph Commander warns on activation and
+  offers Reload or Keep Mine, and warns before overwriting on save.
+- Settings are stored in %APPDATA%\GlyphCommander\settings.json.
+
+DATA LOCATIONS
+- Settings: %APPDATA%\GlyphCommander\settings.json
+- Recovery: %APPDATA%\GlyphCommander\recovery\

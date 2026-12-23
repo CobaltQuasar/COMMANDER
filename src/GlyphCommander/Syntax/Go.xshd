@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="utf-8"?>
+<SyntaxDefinition name="Go" extensions=".go" xmlns="http://icsharpcode.net/sharpdevelop/syntaxdefinition/2008">
+  <Color name="Comment" foreground="Green" />
+  <Color name="String" foreground="Blue" />
+  <Color name="Keyword" foreground="Blue" fontWeight="bold" />
+  <Color name="Type" foreground="Red" />
+  <Color name="Number" foreground="DarkBlue" />
+  <Color name="Method" foreground="MidnightBlue" />
+  <Color name="Operator" foreground="Black" />
+
+  <RuleSet name="StringEscape">
+    <Span begin="\\" end="." />
+  </RuleSet>
+
+  <RuleSet>
+    <Span color="Comment" begin="/\*" end="\*/" multiline="true" />
+    <Rule color="Comment">//.*$</Rule>
+    <Span color="String" begin="`" end="`" multiline="true" />
+    <Span color="String" ruleSet="StringEscape" begin="&quot;" end="&quot;" />
+    <Span color="String" ruleSet="StringEscape" begin="'" end="'" />
+
+    <Keywords color="Keyword">
+      <Word>break</Word>
+      <Word>default</Word>
+      <Word>func</Word>
+      <Word>interface</Word>
+      <Word>select</Word>
+      <Word>case</Word>
+      <Word>defer</Word>
+      <Word>go</Word>
+      <Word>map</Word>
+      <Word>struct</Word>
+      <Word>chan</Word>
+      <Word>else</Word>
+      <Word>goto</Word>
+      <Word>package</Word>
+      <Word>switch</Word>
+      <Word>const</Word>
+      <Word>fallthrough</Word>
+      <Word>if</Word>
+      <Word>range</Word>
+      <Word>type</Word>
+      <Word>continue</Word>
+      <Word>for</Word>
+      <Word>import</Word>
+      <Word>return</Word>
+      <Word>var</Word>
+    </Keywords>
+
+    <Keywords color="Type">
+      <Word>bool</Word>
+      <Word>byte</Word>
+      <Word>complex64</Word>
+      <Word>complex128</Word>
+      <Word>error</Word>
+      <Word>float32</Word>
+      <Word>float64</Word>
+      <Word>int</Word>
+      <Word>int8</Word>
+      <Word>int16</Word>
+      <Word>int32</Word>
+      <Word>int64</Word>
+      <Word>rune</Word>
+      <Word>string</Word>
+      <Word>uint</Word>
+      <Word>uint8</Word>
+      <Word>uint16</Word>
+      <Word>uint32</Word>
+      <Word>uint64</Word>
+      <Word>uintptr</Word>
+    </Keywords>
+
+    <Keywords color="Method">
+      <Word>append</Word>
+      <Word>cap</Word>
+      <Word>close</Word>
+      <Word>complex</Word>
+      <Word>copy</Word>
+      <Word>delete</Word>
+      <Word>imag</Word>
+      <Word>len</Word>
+      <Word>make</Word>
+      <Word>new</Word>
+      <Word>panic</Word>
+      <Word>print</Word>
+      <Word>println</Word>
+      <Word>real</Word>
+      <Word>recover</Word>
+    </Keywords>
+
+    <Rule color="Number">\b(0[xX][0-9a-fA-F]+|\d+(\.\d+)?([eE][+-]?\d+)?)\b</Rule>
+    <Rule color="Operator">(:=|&lt;-|&amp;\^|[+\-*/%&amp;|^&lt;&gt;!:=]+)</Rule>
+  </RuleSet>
+</SyntaxDefinition>
