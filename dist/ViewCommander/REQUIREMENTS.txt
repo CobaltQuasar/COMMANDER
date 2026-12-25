@@ -1,0 +1,68 @@
+VIEW COMMANDER - REQUIREMENTS
+=============================
+
+OPERATING SYSTEM
+- Windows 10 (64-bit) or Windows 11 (64-bit).
+
+RUNTIME (NOT INCLUDED IN THIS DISTRIBUTION)
+- Microsoft .NET Desktop Runtime 10.0 (x64), including WindowsDesktop.App 10.0.x.
+- Download: https://dotnet.microsoft.com/download/dotnet/10.0
+- Install via winget: winget install Microsoft.DotNet.DesktopRuntime.10
+- This is a framework-dependent single-file build; the .NET runtime is NOT bundled.
+- No third-party libraries are used.
+
+HARDWARE
+- 64-bit x64 processor.
+- 1024 x 720 or larger display recommended (1280 x 720 or larger for large photos).
+- Less than 5 MB free disk space (images are decoded in memory and never copied).
+
+PERMISSIONS
+- Runs as a normal user; administrator rights are not required.
+- System tray / notification area access for background operation.
+- The optional "Start with Windows" setting writes a per-user HKCU Run entry.
+- Write access to %APPDATA%\ViewCommander for settings.
+- Read access to the folders containing the images you open.
+- Write access only where you explicitly choose to save a copy with Save As.
+- View Commander never modifies, renames, moves, or deletes your original files.
+
+USAGE
+- No installation required. Run ViewCommander.exe.
+- View Commander is an IMAGE VIEWER, not an image editor: it does not crop,
+  paint, filter, or destructively edit files. Rotation and flipping are view
+  transforms; use Save As to keep a transformed copy.
+- Starts with the main window; closing the window hides it to the system tray.
+- Default global hotkey: Alt+P shows or hides the viewer.
+  The hotkey is rebindable in Settings (F12); use Alt and/or Shift plus a key.
+  Ctrl and Windows-key combinations are not allowed.
+- Open an image with OPEN (Ctrl+O), by dragging it onto the window, by
+  dragging a folder onto the window, or from the command line:
+  ViewCommander.exe "C:\path\to\image.png"
+- Opening one image loads every supported image in the same folder (sorted
+  by file name) so you can browse with Left / Right.
+
+KEYBOARD AND MOUSE
+- Left / PgUp, Right / PgDn : previous / next image in the folder
+- Mouse wheel : zoom around the pointer
+- + / - : zoom in / out
+- Double-click image : toggle fit / 100%
+- F or 0 : fit to window (never upscales past 100%)
+- 1 : actual size (100%)
+- Left-drag : pan when not in fit mode
+- R / Shift+R : rotate right / left 90 degrees (view transform)
+- H / V : flip horizontal / vertical (view transform)
+- Space : start / stop slideshow
+- F5 : reload the current file from disk
+- Ctrl+C : copy the transformed image to the clipboard
+- Ctrl+S : save a copy as PNG, JPEG, BMP, or TIFF
+- F11 : fullscreen (Esc leaves fullscreen)
+- F12 : settings (theme, Start with Windows, slideshow interval, global hotkey)
+- F1 : help
+- Esc : stop slideshow, leave fullscreen, or hide to tray
+
+SUPPORTED FORMATS
+- PNG, JPG/JPEG, BMP, GIF (first frame), TIFF (first frame), ICO, WDP/JXR.
+- WebP works when a WIC codec is installed on Windows.
+- Animated images show their first frame. SVG is not supported.
+
+DATA
+- Settings: %APPDATA%\ViewCommander\settings.json

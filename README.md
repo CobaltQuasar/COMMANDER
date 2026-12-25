@@ -16,6 +16,7 @@ Copyright (c) 2026 Cobalt. All rights reserved. Proprietary; see [LICENSE](LICEN
 | **AltSpace** | Tile launcher | Alt+Space |
 | **Calc Commander** | Tray popup calculator with tape | Alt+C |
 | **Clip Commander** | Clipboard history (text + images) | Alt+V |
+| **View Commander** | Image viewer: zoom/pan, rotate, flip, slideshow, copy/save-as | Alt+P |
 | **Krypt Commander** | Local encrypted notes/password vault | Alt+X |
 
 ## Requirements
@@ -39,6 +40,7 @@ src/
   AltSpace/
   CalcCommander/
   ClipCommander/
+  ViewCommander/
   KryptCommander/
 dist/
   <App>/              published exe (ignored by git) + REQUIREMENTS.txt / notices
@@ -85,6 +87,7 @@ executable.
 - AltSpace: `%LocalAppData%\AltSpace`
 - Calc Commander: `%APPDATA%\CalcCommander`
 - Clip Commander: `%APPDATA%\ClipCommander`
+- View Commander: `%APPDATA%\ViewCommander`
 - Krypt Commander: `%APPDATA%\KryptCommander`
 
 ## Krypt Commander notice

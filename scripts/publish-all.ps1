@@ -6,6 +6,7 @@ param(
         "AltSpace",
         "CalcCommander",
         "ClipCommander",
+        "ViewCommander",
         "KryptCommander"
     )
 )

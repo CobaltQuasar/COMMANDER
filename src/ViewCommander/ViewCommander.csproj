@@ -1,0 +1,26 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <UseWPF>true</UseWPF>
+    <UseWindowsForms>true</UseWindowsForms>
+    <AssemblyName>ViewCommander</AssemblyName>
+    <RootNamespace>ViewCommander</RootNamespace>
+    <LangVersion>latest</LangVersion>
+    <Version>1.0.0</Version>
+    <Product>View Commander</Product>
+    <AssemblyTitle>View Commander</AssemblyTitle>
+    <ApplicationIcon>ViewCommander.ico</ApplicationIcon>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Resource Include="ViewCommander.ico" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\CommanderCore\CommanderCore.csproj" />
+  </ItemGroup>
+
+</Project>
